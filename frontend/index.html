@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ensaver — Energy &amp; Carbon Intelligence Prototype</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect width="32" height="32" rx="8" fill="#059669"/>
+            <path d="M17.5 6L9.5 17.5H15.5L14.5 26L22.5 14.5H16.5L17.5 6Z" fill="#ECFDF5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Ensaver</div>
+          <div class="brand-sub">Energy &amp; Carbon Intelligence Platform</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="overview">1. Overview &amp; One Idea</button>
+        <button class="nav-tab" data-tab="sites">2. Ensaver Sites <span class="pill-tag sites-tag">Buildings</span></button>
+        <button class="nav-tab" data-tab="compute">3. Ensaver Compute <span class="pill-tag compute-tag">Cloud</span></button>
+        <button class="nav-tab" data-tab="business">4. Business Model &amp; Proof</button>
+      </nav>
+
+      <div class="header-status">
+        <span class="live-dot"></span>
+        <span>Live Engine Active</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="eyebrow">E-Summit Startup Prototype</span>
+            <h1>Cut electricity bills and carbon pollution — in <span class="accent-green">buildings</span> and the <span class="accent-blue">cloud</span>.</h1>
+            <p class="hero-lead">
+              Most businesses waste 20–35% of their electricity bill on invisible equipment faults and poorly timed cloud jobs.
+              <strong>Ensaver</strong> turns raw power and server telemetry into plain-English fixes and automated green scheduling.
+            </p>
+          </div>
+          <div class="hero-metrics" id="overview-hero-metrics">
+            <div class="hero-stat">
+              <div class="stat-label">Combined Monthly Savings (Demo)</div>
+              <div class="stat-value accent-green" id="ov-total-savings">Rs 0</div>
+              <div class="stat-sub" id="ov-savings-breakdown">Loading...</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-label">Monthly CO₂ Avoided</div>
+              <div class="stat-value accent-blue" id="ov-total-co2">0 kg</div>
+              <div class="stat-sub" id="ov-trees-equiv">Equivalent to 0 trees/yr</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Products Side by Side -->
+        <div class="two-col-grid">
+          <article class="product-card sites-border">
+            <div class="product-head">
+              <div>
+                <span class="badge badge-green">Product 1 · Ensaver Sites</span>
+                <h2>Fitness Tracker for Buildings</h2>
+              </div>
+              <div class="score-pill" id="ov-site-score">Score: --/100</div>
+            </div>
+            <p class="product-desc">
+              Cold storages, hotels, and hospitals receive one opaque monthly electricity bill.
+              Ensaver reads meter data and tells the owner in plain English what is wasting power and the exact rupees saved by fixing it.
+            </p>
+            <div class="quote-callout" id="ov-site-quote">
+              "Loading live diagnostic..."
+            </div>
+            <div class="mini-kpi-row">
+              <div>
+                <span class="mini-label">Sample Facility</span>
+                <strong id="ov-site-name">--</strong>
+              </div>
+              <div>
+                <span class="mini-label">Detectable Waste</span>
+                <strong class="accent-green" id="ov-site-save">--</strong>
+              </div>
+              <div>
+                <span class="mini-label">Pricing</span>
+                <strong>Monthly / Site or Gain-Share</strong>
+              </div>
+            </div>
+            <button class="btn btn-primary" data-jump="sites">Open Ensaver Sites Demo →</button>
+          </article>
+
+          <article class="product-card compute-border">
+            <div class="product-head">
+              <div>
+                <span class="badge badge-blue">Product 2 · Ensaver Compute</span>
+                <h2>Smart Scheduler for Cloud &amp; AI Jobs</h2>
+              </div>
+              <div class="score-pill blue" id="ov-compute-pct">--% CO₂ Cut</div>
+            </div>
+            <p class="product-desc">
+              Like choosing the cheapest, greenest time and place to run your washing machine — except for AI training and batch compute.
+              Non-urgent jobs shift to cleaner, cheaper regions while finishing strictly before their deadline.
+            </p>
+            <div class="quote-callout blue" id="ov-compute-quote">
+              Loading live cloud optimization...
+            </div>
+            <div class="mini-kpi-row">
+              <div>
+                <span class="mini-label">Queued Jobs</span>
+                <strong id="ov-compute-jobs">--</strong>
+              </div>
+              <div>
+                <span class="mini-label">Projected Monthly Save</span>
+                <strong class="accent-blue" id="ov-compute-save">--</strong>
+              </div>
+              <div>
+                <span class="mini-label">Pricing</span>
+                <strong>Subscription + 10–15% Saved</strong>
+              </div>
+            </div>
+            <button class="btn btn-blue" data-jump="compute">Open Ensaver Compute Demo →</button>
+          </article>
+        </div>
+
+        <!-- Why It's One Idea: 4-Step Flywheel -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Why It’s One Company: The 4-Step Ensaver Flywheel</h3>
+              <p class="muted">Both buildings and cloud servers run on the exact same four-stage software engine.</p>
+            </div>
+          </div>
+          <div class="flywheel-grid" id="flywheel-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ENSAVER SITES ==================== -->
+      <section id="tab-sites" class="tab-panel">
+        <div class="section-toolbar">
+          <div class="site-selector-group">
+            <span class="toolbar-label">Select Building:</span>
+            <button class="chip-btn active" data-site="cold_storage">Cold Storage (Pune)</button>
+            <button class="chip-btn" data-site="hotel">Hotel (Jaipur)</button>
+            <button class="chip-btn" data-site="hospital">Hospital (Bengaluru)</button>
+          </div>
+
+          <div class="csv-controls">
+            <label class="btn btn-outline file-btn">
+              Upload Meter CSV
+              <input type="file" id="csv-upload-input" accept=".csv" hidden />
+            </label>
+            <a class="btn btn-ghost" href="/sample_csv/cold_storage_telemetry.csv" download>Download Sample CSV</a>
+          </div>
+        </div>
+
+        <div id="csv-status-banner" class="info-banner hidden"></div>
+
+        <!-- Top KPIs + Fitness Score -->
+        <div class="sites-top-grid">
+          <div class="card fitness-card">
+            <div class="fitness-ring-wrap">
+              <svg viewBox="0 0 120 120" class="fitness-svg">
+                <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                <circle cx="60" cy="60" r="50" class="ring-fg" id="site-fitness-ring" stroke-dasharray="314" stroke-dashoffset="314"/>
+              </svg>
+              <div class="fitness-center">
+                <span class="fitness-num" id="site-fitness-num">--</span>
+                <span class="fitness-sub">/ 100</span>
+              </div>
+            </div>
+            <div>
+              <div class="muted small">Building Energy Fitness</div>
+              <h3 id="site-name-heading">--</h3>
+              <div class="grade-badge" id="site-fitness-grade">--</div>
+              <div class="muted small mt-6" id="site-type-meta">--</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid-3">
+            <div class="card kpi-card">
+              <div class="kpi-label">Current Monthly Bill</div>
+              <div class="kpi-val" id="site-current-bill">--</div>
+              <div class="kpi-sub" id="site-clean-baseline">Clean target: --</div>
+            </div>
+            <div class="card kpi-card highlight-green">
+              <div class="kpi-label">Verified / Detectable Savings</div>
+              <div class="kpi-val accent-green" id="site-potential-save">--</div>
+              <div class="kpi-sub" id="site-realized-save">Applied fixes saving: Rs 0/mo</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">CO₂ Footprint Reduction</div>
+              <div class="kpi-val accent-blue" id="site-co2-save">--</div>
+              <div class="kpi-sub" id="site-waste-pct">--% of bill is avoidable waste</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plain-English Diagnostics + 24h Load Chart -->
+        <div class="sites-main-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>24-Hour Power Usage vs. Healthy Baseline</h3>
+                <p class="muted small">Shaded red shows wasted kW. Toggle fixes on the right to see the curve drop.</p>
+              </div>
+              <div class="slider-inline">
+                <label for="compressor-stress">Simulate Compressor Wear: <strong id="stress-val">0%</strong></label>
+                <input type="range" id="compressor-stress" min="-10" max="45" value="0" step="5" />
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="sites-chart" viewBox="0 0 760 280" class="svg-chart"></svg>
+              <div id="sites-tooltip" class="chart-tooltip hidden"></div>
+            </div>
+            <div class="chart-legend">
+              <span><i class="dot dot-actual"></i> Actual Load (kW)</span>
+              <span><i class="dot dot-baseline"></i> Healthy Baseline (kW)</span>
+              <span><i class="dot dot-peak"></i> Peak Tariff Window (6–10 PM, Rs 11.20/kWh)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Plain-English Waste Alerts</h3>
+                <p class="muted small">Click "Simulate Fix" to verify impact on your monthly bill.</p>
+              </div>
+              <button class="btn btn-ghost small-btn" id="reset-fixes-btn">Reset Fixes</button>
+            </div>
+            <div id="diagnostics-list" class="diagnostics-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ENSAVER COMPUTE ==================== -->
+      <section id="tab-compute" class="tab-panel">
+        <div class="compute-top-grid">
+          <!-- Left: Job Scheduler Form -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Schedule a Flexible Cloud Job</h3>
+                <p class="muted small">Like running your washing machine at the cheapest, greenest hour.</p>
+              </div>
+            </div>
+            <form id="compute-form" class="form-grid">
+              <div class="form-field full">
+                <label for="job-name">Workload / Job Name</label>
+                <input type="text" id="job-name" value="LLM Fine-Tuning Batch #19" required />
+              </div>
+
+              <div class="form-field">
+                <label for="gpu-type">Compute Cluster</label>
+                <select id="gpu-type">
+                  <option value="H100_8x">8x NVIDIA H100 (AI Training)</option>
+                  <option value="A100_4x">4x NVIDIA A100 (Fine-Tuning)</option>
+                  <option value="T4_8x">8x NVIDIA T4 (Batch Inference)</option>
+                  <option value="CPU_64">64-vCPU High-Mem (ETL)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="default-region">Default Region (Without Ensaver)</label>
+                <select id="default-region">
+                  <option value="ap-south-1">Mumbai (India) — Coal-Heavy</option>
+                  <option value="ap-south-2">Hyderabad (India) — Mixed Solar</option>
+                  <option value="ap-southeast-1">Singapore — Natural Gas</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="duration-hours">Job Duration: <strong id="dur-label">6h</strong></label>
+                <input type="range" id="duration-hours" min="1" max="12" value="6" />
+              </div>
+
+              <div class="form-field">
+                <label for="deadline-hours">Deadline (Finish Within): <strong id="dead-label">18h</strong></label>
+                <input type="range" id="deadline-hours" min="2" max="24" value="18" />
+              </div>
+
+              <div class="form-field">
+                <label for="residency">Data Residency Policy</label>
+                <select id="residency">
+                  <option value="global">Global Green Regions Allowed</option>
+                  <option value="india_only">India Regions Only (DPDP Compliant)</option>
+                  <option value="eu_us">EU &amp; North America Hydro Regions</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="priority-mode">Optimization Priority</label>
+                <select id="priority-mode">
+                  <option value="balanced">Balanced (Cost + Carbon)</option>
+                  <option value="min_carbon">Lowest Carbon First</option>
+                  <option value="max_savings">Lowest Cloud Bill First</option>
+                </select>
+              </div>
+
+              <div class="form-actions full">
+                <button type="button" id="preview-job-btn" class="btn btn-outline">Preview Optimal Slot</button>
+                <button type="submit" class="btn btn-blue">Schedule &amp; Add to Queue →</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Live Optimization Result -->
+          <div class="card" id="compute-preview-card">
+            <div class="card-header">
+              <div>
+                <h3>Ensaver Optimization Recommendation</h3>
+                <p class="muted small" id="preview-subtitle">Live counterfactual comparison</p>
+              </div>
+              <span class="badge badge-blue" id="preview-slack-badge">Finishes --h early</span>
+            </div>
+
+            <div class="quote-callout blue" id="preview-plain-english">
+              Calculating optimal schedule...
+            </div>
+
+            <div class="compare-boxes">
+              <div class="compare-box bad">
+                <span class="compare-tag">Without Ensaver (Run Immediately)</span>
+                <div class="compare-region" id="base-region">--</div>
+                <div class="compare-metrics">
+                  <div><span>Cost</span><strong id="base-cost">--</strong></div>
+                  <div><span>Emissions</span><strong id="base-co2">--</strong></div>
+                  <div><span>Grid Carbon</span><strong id="base-intensity">--</strong></div>
+                </div>
+              </div>
+              <div class="compare-arrow">→</div>
+              <div class="compare-box good">
+                <span class="compare-tag">With Ensaver (Shifted Before Deadline)</span>
+                <div class="compare-region" id="opt-region">--</div>
+                <div class="compare-metrics">
+                  <div><span>Cost</span><strong class="accent-green" id="opt-cost">--</strong></div>
+                  <div><span>Emissions</span><strong class="accent-blue" id="opt-co2">--</strong></div>
+                  <div><span>Grid Carbon</span><strong id="opt-intensity">--</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="savings-strip">
+              <div>
+                <span>Cloud Cost Saved</span>
+                <strong class="accent-green" id="prev-save-inr">--</strong>
+              </div>
+              <div>
+                <span>CO₂ Avoided</span>
+                <strong class="accent-blue" id="prev-save-co2">--</strong>
+              </div>
+              <div>
+                <span>Ensaver Fee (12%)</span>
+                <strong id="prev-fee">--</strong>
+              </div>
+              <div>
+                <span>Customer Keeps Net</span>
+                <strong class="accent-green" id="prev-net">--</strong>
+              </div>
+            </div>
+
+            <h4 class="subtable-title">Candidate Region Comparison (Best Window Within Deadline)</h4>
+            <div class="table-scroll">
+              <table class="data-table" id="alternatives-table">
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>Time Window</th>
+                    <th>Cost</th>
+                    <th>CO₂</th>
+                    <th>Saved</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Grid: 24h Carbon & Price Chart + Scheduled Job Queue -->
+        <div class="compute-bottom-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>24-Hour Grid Carbon Intensity by Region</h3>
+                <p class="muted small">Why location + time shifting works: Stockholm/Montreal hydro is ~30x cleaner than coal grids.</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="compute-carbon-chart" viewBox="0 0 640 240" class="svg-chart"></svg>
+            </div>
+            <div class="chart-legend" id="compute-chart-legend"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Live Scheduled Workload Queue</h3>
+                <p class="muted small" id="queue-summary-text">--</p>
+              </div>
+              <button class="btn btn-ghost small-btn" id="reset-queue-btn">Reset Queue</button>
+            </div>
+            <div id="job-queue-list" class="job-queue-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: BUSINESS MODEL & PROOF ==================== -->
+      <section id="tab-business" class="tab-panel">
+        <div class="business-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Interactive Revenue &amp; Customer ROI Simulator</h3>
+                <p class="muted small">Customers pay because Ensaver saves them far more than it charges.</p>
+              </div>
+            </div>
+
+            <div class="biz-controls">
+              <div class="control-block">
+                <h4>1. Buildings Pricing (Ensaver Sites)</h4>
+                <div class="radio-row">
+                  <label><input type="radio" name="sites-mode" value="gain_share" checked /> Share of Verified Savings</label>
+                  <label><input type="radio" name="sites-mode" value="flat_saas" /> Flat Monthly Fee / Site</label>
+                </div>
+                <div id="sites-share-wrap" class="slider-row">
+                  <label>Savings Share %: <strong id="biz-sites-share-val">18%</strong></label>
+                  <input type="range" id="biz-sites-share" min="10" max="30" value="18" />
+                </div>
+                <div id="sites-flat-wrap" class="slider-row hidden">
+                  <label>Monthly Fee / Building: <strong id="biz-sites-flat-val">Rs 5,500</strong></label>
+                  <input type="range" id="biz-sites-flat" min="3000" max="15000" step="500" value="5500" />
+                </div>
+                <div class="slider-row">
+                  <label>Buildings per Customer: <strong id="biz-num-buildings-val">1</strong></label>
+                  <input type="range" id="biz-num-buildings" min="1" max="10" value="1" />
+                </div>
+              </div>
+
+              <div class="control-block">
+                <h4>2. Cloud Pricing (Ensaver Compute)</h4>
+                <div class="slider-row">
+                  <label>Base Monthly Subscription: <strong id="biz-comp-sub-val">Rs 12,000</strong></label>
+                  <input type="range" id="biz-comp-sub" min="5000" max="30000" step="1000" value="12000" />
+                </div>
+                <div class="slider-row">
+                  <label>Cloud Cost Savings Share (10–15%): <strong id="biz-comp-share-val">12%</strong></label>
+                  <input type="range" id="biz-comp-share" min="10" max="15" value="12" />
+                </div>
+              </div>
+
+              <div class="control-block">
+                <h4>3. Startup Scale Projection</h4>
+                <div class="slider-row">
+                  <label>Active Building Customers: <strong id="biz-cust-sites-val">40</strong></label>
+                  <input type="range" id="biz-cust-sites" min="5" max="250" step="5" value="40" />
+                </div>
+                <div class="slider-row">
+                  <label>Active Cloud Customers: <strong id="biz-cust-comp-val">25</strong></label>
+                  <input type="range" id="biz-cust-comp" min="5" max="150" step="5" value="25" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="biz-results-col">
+            <div class="card roi-hero-card">
+              <span class="eyebrow">Unit Economics (Per Typical Enterprise Customer)</span>
+              <div class="roi-big-row">
+                <div>
+                  <div class="muted small">Gross Monthly Savings Delivered</div>
+                  <div class="kpi-val accent-green" id="biz-gross-save">--</div>
+                </div>
+                <div>
+                  <div class="muted small">Ensaver Monthly Fee</div>
+                  <div class="kpi-val" id="biz-ensaver-fee">--</div>
+                </div>
+                <div>
+                  <div class="muted small">Customer Net Profit</div>
+                  <div class="kpi-val accent-blue" id="biz-net-kept">--</div>
+                </div>
+              </div>
+              <div class="roi-bar-wrap">
+                <div class="roi-bar-label">
+                  <span>Customer keeps <strong id="biz-keeps-pct">--%</strong> of value</span>
+                  <span class="roi-multiple-pill" id="biz-roi-mult">--x ROI</span>
+                </div>
+                <div class="roi-bar-track">
+                  <div class="roi-bar-customer" id="biz-bar-cust" style="width: 82%"></div>
+                  <div class="roi-bar-ensaver" id="biz-bar-fee" style="width: 18%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Ensaver Revenue Scale</h3>
+                  <p class="muted small">Recurring SaaS + performance-aligned upside</p>
+                </div>
+              </div>
+              <div class="scale-kpis">
+                <div class="scale-box">
+                  <span>Monthly Recurring Revenue (MRR)</span>
+                  <strong id="biz-mrr">--</strong>
+                </div>
+                <div class="scale-box">
+                  <span>Annualized Run Rate (ARR)</span>
+                  <strong class="accent-green" id="biz-arr">--</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>How We Prove the Savings (M&amp;V Audit Ledger)</h3>
+                  <p class="muted small">Verified counterfactual baseline vs. post-action performance</p>
+                </div>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th>Baseline</th>
+                    <th>After Ensaver</th>
+                    <th>Verified Savings</th>
+                  </tr>
+                </thead>
+                <tbody id="mv-ledger-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

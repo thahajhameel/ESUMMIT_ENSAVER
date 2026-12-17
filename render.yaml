@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: ensaver-mvp
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python run_ensaver.py --no-browser
+    healthCheckPath: /api/health
